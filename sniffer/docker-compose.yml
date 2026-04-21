@@ -1,0 +1,271 @@
+version: "3.8"
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ../brokers/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  emqx:
+    image: emqx/emqx:5.8
+    container_name: emqx
+    ports:
+      - "1884:1883"
+
+  hivemq:
+    image: hivemq/hivemq-ce:latest
+    container_name: hivemq
+    ports:
+      - "1885:1883"
+
+  philips_v1_mosquitto:
+    build: ../devices/philips
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v1
+    depends_on:
+      - mosquitto
+
+  philips_v2_mosquitto:
+    build: ../devices/philips
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v2
+    depends_on:
+      - mosquitto
+
+  philips_v1_emqx:
+    build: ../devices/philips
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v1
+    depends_on:
+      - emqx
+
+  philips_v2_emqx:
+    build: ../devices/philips
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v2
+    depends_on:
+      - emqx
+
+  philips_v1_hivemq:
+    build: ../devices/philips
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v1
+    depends_on:
+      - hivemq
+
+  philips_v2_hivemq:
+    build: ../devices/philips
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v2
+    depends_on:
+      - hivemq
+
+  lg_v1_mosquitto:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v1
+    depends_on:
+      - mosquitto
+
+  lg_v2_mosquitto:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v2
+    depends_on:
+      - mosquitto
+
+  lg_v1_emqx:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v1
+    depends_on:
+      - emqx
+
+  lg_v2_emqx:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v2
+    depends_on:
+      - emqx
+
+  lg_v1_hivemq:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v1
+    depends_on:
+      - hivemq
+
+  lg_v2_hivemq:
+    build: ../devices/lg_fridge
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v2
+    depends_on:
+      - hivemq
+
+  raspberry_v1_mosquitto:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v1
+    depends_on:
+      - mosquitto
+
+  raspberry_v2_mosquitto:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v2
+    depends_on:
+      - mosquitto
+
+  raspberry_v1_emqx:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v1
+    depends_on:
+      - emqx
+
+  raspberry_v2_emqx:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v2
+    depends_on:
+      - emqx
+
+  raspberry_v1_hivemq:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v1
+    depends_on:
+      - hivemq
+
+  raspberry_v2_hivemq:
+    build: ../devices/raspberry_pi
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v2
+    depends_on:
+      - hivemq
+
+  sonoff_v1_mosquitto:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v1
+    depends_on:
+      - mosquitto
+
+  sonoff_v2_mosquitto:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v2
+    depends_on:
+      - mosquitto
+
+  sonoff_v1_emqx:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v1
+    depends_on:
+      - emqx
+
+  sonoff_v2_emqx:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v2
+    depends_on:
+      - emqx
+
+  sonoff_v1_hivemq:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v1
+    depends_on:
+      - hivemq
+
+  sonoff_v2_hivemq:
+    build: ../devices/sonoff
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v2
+    depends_on:
+      - hivemq
+
+  xiaomi_v1_mosquitto:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v1
+    depends_on:
+      - mosquitto
+
+  xiaomi_v2_mosquitto:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=mosquitto
+      - DEVICE_VERSION=v2
+    depends_on:
+      - mosquitto
+
+  xiaomi_v1_emqx:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v1
+    depends_on:
+      - emqx
+
+  xiaomi_v2_emqx:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=emqx
+      - DEVICE_VERSION=v2
+    depends_on:
+      - emqx
+
+  xiaomi_v1_hivemq:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v1
+    depends_on:
+      - hivemq
+
+  xiaomi_v2_hivemq:
+    build: ../devices/xiaomi
+    environment:
+      - BROKER=hivemq
+      - DEVICE_VERSION=v2
+    depends_on:
+      - hivemq
+
+  sniffer:
+    build: .
+    container_name: mqtt-sniffer
+    network_mode: "host"
+    volumes:
+      - ../captures:/captures
+    command: >
+      sh -c "timeout 300 tcpdump -i any '(port 1883 or port 1884 or port 1885)' -U -w /captures/mqtt_capture.pcap"
